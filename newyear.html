@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 🎉</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at bottom, #020024, #090979, #000);
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 10;
+    }
+
+    h1 {
+        font-size: 4rem;
+        margin-bottom: 10px;
+        text-shadow: 0 0 20px gold, 0 0 40px red;
+        animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        opacity: 0.9;
+    }
+
+    .from {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        opacity: 0.7;
+        letter-spacing: 1px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(45deg, gold, orange, red);
+        color: black;
+        cursor: pointer;
+        box-shadow: 0 0 20px gold;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 10px gold, 0 0 20px red;
+        }
+        to {
+            text-shadow: 0 0 30px gold, 0 0 60px red;
+        }
+    }
+
+    /* Fireworks */
+    .firework {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        animation: explode 1.5s ease-out forwards;
+    }
+
+    @keyframes explode {
+        from {
+            transform: scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: scale(30);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎆 Happy New Year 2026 🎆</h1>
+    <h2>May your dreams sparkle brighter than fireworks ✨</h2>
+
+    <div class="from">
+        — from Rishi
+    </div>
+
+    <button onclick="celebrate()">Celebrate 🎉</button>
+</div>
+
+<!-- 🎵 Background Music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_53a0a4cc1e.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+let musicStarted = false;
+
+function celebrate() {
+    if (!musicStarted) {
+        music.volume = 0.5;
+        music.play();
+        musicStarted = true;
+    }
+
+    for (let i = 0; i < 15; i++) {
+        createFirework();
+    }
+}
+
+function createFirework() {
+    const firework = document.createElement("div");
+    firework.className = "firework";
+    firework.style.left = Math.random() * window.innerWidth + "px";
+    firework.style.top = Math.random() * window.innerHeight + "px";
+    firework.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+    document.body.appendChild(firework);
+
+    setTimeout(() => firework.remove(), 1500);
+}
+
+setInterval(createFirework, 900);
+</script>
+
+</body>
+</html>
